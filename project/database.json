@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@sem.ma",
+      "password": "$2a$10$OnREnq6JOZbLO7nW0x2KAevj98gioKSfgDsLed9DnCMSKRPG3LFe.",
+      "name": "Administrator",
+      "role": "admin",
+      "createdAt": "2025-12-15T06:52:52.614Z"
+    }
+  ],
+  "sections": [],
+  "navigation": [
+    {
+      "id": "nav-1765781966086",
+      "parentId": null,
+      "text": " BB",
+      "href": "?NB;N",
+      "icon": "",
+      "target": "_blank",
+      "visibility": "always",
+      "classes": "",
+      "enabled": true,
+      "order": 5,
+      "updatedAt": "2025-12-15T06:59:26.086Z"
+    }
+  ],
+  "content": {},
+  "seo": {
+    "title": "SEM - Smart Engineering & Management",
+    "description": "Solutions innovantes en ingénierie IT et télécoms",
+    "keywords": "IT, télécoms, ingénierie, réseaux, cybersécurité",
+    "author": "SEM",
+    "ogImage": "https://via.placeholder.com/1200x630",
+    "robots": "index, follow",
+    "score": 75,
+    "lastAnalysis": "2025-12-15T06:57:31.040Z",
+    "updatedAt": "2025-12-15T06:57:31.042Z"
+  },
+  "media": [],
+  "analytics": [],
+  "settings": {},
+  "backups": []
+}

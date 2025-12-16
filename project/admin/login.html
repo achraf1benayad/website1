@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion Admin - SEM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    .login-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .login-header img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      padding: 15px;
+    }
+    
+    .login-header h1 {
+      color: #1f2937;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .login-header p {
+      color: #6b7280;
+      font-size: 14px;
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #374151;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    .input-with-icon {
+      position: relative;
+    }
+    
+    .input-with-icon i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+    }
+    
+    .input-with-icon input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    .input-with-icon input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-login:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    
+    .login-footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+    
+    .login-footer a {
+      color: #667eea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .error-message {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .error-message.show {
+      display: block;
+    }
+    
+    .success-message {
+      background: #d1fae5;
+      color: #059669;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .success-message.show {
+      display: block;
+    }
+    
+    .back-to-site {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .back-to-site a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-to-site a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div style="background: #f3f4f6; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+          <i class="fas fa-lock" style="font-size: 32px; color: #667eea;"></i>
+        </div>
+        <h1>Administration SEM</h1>
+        <p>Veuillez vous connecter pour accéder au panneau d'administration</p>
+      </div>
+      
+      <div class="error-message" id="error-message"></div>
+      <div class="success-message" id="success-message"></div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" placeholder="admin@sem.ma" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="••••••••" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn-login" id="login-btn">
+          <span id="btn-text">Se connecter</span>
+          <span id="btn-loading" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> Connexion...
+          </span>
+        </button>
+      </form>
+      
+      <div class="login-footer">
+        <a href="#" onclick="showForgotPassword()">Mot de passe oublié ?</a>
+      </div>
+    </div>
+    
+    <div class="back-to-site">
+      <a href="../index.html">
+        <i class="fas fa-arrow-left"></i> Retour au site
+      </a>
+    </div>
+  </div>
+  
+  <script>
+    // Check if already logged in
+    if (localStorage.getItem('admin_token')) {
+      window.location.href = 'dashboard.html';
+    }
+    
+    const loginForm = document.getElementById('login-form');
+    const errorMessage = document.getElementById('error-message');
+    const successMessage = document.getElementById('success-message');
+    const loginBtn = document.getElementById('login-btn');
+    const btnText = document.getElementById('btn-text');
+    const btnLoading = document.getElementById('btn-loading');
+    
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // Show loading state
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'inline';
+      loginBtn.disabled = true;
+      errorMessage.classList.remove('show');
+      successMessage.classList.remove('show');
+      
+      try {
+        // Try to login
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+          // Store token and user data
+          localStorage.setItem('admin_token', data.token);
+          localStorage.setItem('admin_user', JSON.stringify(data.user));
+          
+          // Show success message
+          successMessage.textContent = 'Connexion réussie ! Redirection...';
+          successMessage.classList.add('show');
+          
+          // Redirect to dashboard
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
+          
+        } else {
+          // Show error message
+          errorMessage.textContent = data.error || 'Erreur de connexion';
+          errorMessage.classList.add('show');
+        }
+        
+      } catch (error) {
+        console.error('Login error:', error);
+        errorMessage.textContent = 'Erreur de connexion au serveur';
+        errorMessage.classList.add('show');
+        
+        // For demo purposes, allow login with default credentials
+        if (email === 'admin@sem.ma' && password === 'admin123') {
+          successMessage.textContent = 'Connexion réussie (mode démo) ! Redirection...';
+          successMessage.classList.add('show');
+          
+          localStorage.setItem('admin_token', 'demo-token-' + Date.now());
+          localStorage.setItem('admin_user', JSON.stringify({
+            id: 1,
+            email: 'admin@sem.ma',
+            name: 'Administrator',
+            role: 'admin'
+          }));
+          
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1000);
+        }
+      } finally {
+        // Restore button state
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        loginBtn.disabled = false;
+      }
+    });
+    
+    function showForgotPassword() {
+      const email = prompt('Veuillez entrer votre adresse email pour réinitialiser le mot de passe:');
+      if (email) {
+        alert(`Un email de réinitialisation a été envoyé à ${email} (fonctionnalité à implémenter)`);
+      }
+    }
+    
+    // Demo credentials auto-fill for testing
+    window.addEventListener('load', () => {
+      // Auto-fill demo credentials for testing
+      document.getElementById('email').value = 'admin@sem.ma';
+      document.getElementById('password').value = 'admin123';
+    });
+  </script>
+</body>
+</html>

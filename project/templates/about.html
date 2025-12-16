@@ -1,0 +1,211 @@
+<section id="about" class="about-section" data-editable="about">
+  <div class="section-container">
+    <div class="section-title reveal">
+      <h2 data-content-id="about-title">À propos de nous</h2>
+    </div>
+    
+    <div class="about-content reveal delay-1">
+      <div class="about-text" data-content-id="about-description">
+        <p>Fondée en 2008, SEM est spécialisée dans l'intégration de bout en bout des réseaux IT et télécoms, fournissant des solutions clés en main dans divers secteurs incluant la défense, l'administration publique, les opérateurs télécoms, et bien plus.</p>
+        <p>Notre approche combine expertise technique et compréhension approfondie des besoins métiers pour offrir des solutions sur mesure qui répondent aux défis les plus complexes.</p>
+      </div>
+      
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+             alt="Notre équipe" 
+             data-content-id="about-image">
+      </div>
+    </div>
+    
+    <div class="about-stats">
+      <div class="stat-item glass-card reveal">
+        <div class="stat-number">15+</div>
+        <div class="stat-label" data-content-id="about-stat-1-label">Années d'expérience</div>
+      </div>
+      
+      <div class="stat-item glass-card reveal delay-1">
+        <div class="stat-number">200+</div>
+        <div class="stat-label" data-content-id="about-stat-2-label">Clients satisfaits</div>
+      </div>
+      
+      <div class="stat-item glass-card reveal delay-2">
+        <div class="stat-number">50+</div>
+        <div class="stat-label" data-content-id="about-stat-3-label">Experts techniques</div>
+      </div>
+      
+      <div class="stat-item glass-card reveal delay-3">
+        <div class="stat-number">100%</div>
+        <div class="stat-label" data-content-id="about-stat-4-label">Engagement qualité</div>
+      </div>
+    </div>
+    
+    <div class="about-values reveal">
+      <h3 data-content-id="about-values-title">Nos Valeurs</h3>
+      <div class="values-grid">
+        <div class="value-item glass-card" data-editable="about-value-1">
+          <div class="value-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <h4 data-content-id="about-value-1-title">Innovation</h4>
+          <p data-content-id="about-value-1-description">Nous repoussons les limites technologiques pour offrir des solutions avant-gardistes.</p>
+        </div>
+        
+        <div class="value-item glass-card" data-editable="about-value-2">
+          <div class="value-icon">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h4 data-content-id="about-value-2-title">Partage</h4>
+          <p data-content-id="about-value-2-description">Notre succès est basé sur des relations durables et transparentes avec nos clients.</p>
+        </div>
+        
+        <div class="value-item glass-card" data-editable="about-value-3">
+          <div class="value-icon">
+            <i class="fas fa-medal"></i>
+          </div>
+          <h4 data-content-id="about-value-3-title">Excellence</h4>
+          <p data-content-id="about-value-3-description">Nous visons l'excellence dans chaque projet et chaque interaction.</p>
+        </div>
+        
+        <div class="value-item glass-card" data-editable="about-value-4">
+          <div class="value-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h4 data-content-id="about-value-4-title">Collaboration</h4>
+          <p data-content-id="about-value-4-description">Nous croyons en la puissance du travail d'équipe et de la collaboration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background: var(--light-bg);
+    padding: 120px 20px;
+  }
+  
+  .about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    align-items: center;
+  }
+  
+  .about-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-gray);
+    margin-bottom: 25px;
+  }
+  
+  .about-image {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  .about-image img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+  }
+  
+  .about-image:hover img {
+    transform: scale(1.05);
+  }
+  
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+  }
+  
+  .stat-item {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  
+  .stat-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--neon-blue);
+    margin-bottom: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  
+  .stat-label {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  
+  .about-values {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .about-values h3 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    color: var(--text-dark);
+  }
+  
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+  
+  .value-item {
+    padding: 40px 30px;
+    text-align: center;
+  }
+  
+  .value-icon {
+    font-size: 3rem;
+    color: var(--neon-blue);
+    margin-bottom: 25px;
+  }
+  
+  .value-item h4 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+  }
+  
+  .value-item p {
+    color: var(--text-gray);
+    line-height: 1.7;
+  }
+  
+  @media (max-width: 992px) {
+    .about-content {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    
+    .about-image {
+      order: -1;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .about-section {
+      padding: 80px 20px;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+    }
+    
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

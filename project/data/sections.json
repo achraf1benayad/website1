@@ -1,0 +1,171 @@
+# Create the data directory
+mkdir -p data
+
+# Create all required JSON files with initial content
+cat > data/sections.json << 'EOF'
+[
+  {
+    "id": "hero",
+    "name": "Section Hero",
+    "type": "hero",
+    "order": 1,
+    "status": "active",
+    "visible": true,
+    "content": {
+      "title": "Smart Engineering & Management",
+      "subtitle": "Solutions innovantes en ingénierie IT et télécoms",
+      "ctaText": "Découvrir nos solutions",
+      "ctaLink": "#services"
+    }
+  },
+  {
+    "id": "about",
+    "name": "À propos",
+    "type": "about",
+    "order": 2,
+    "status": "active",
+    "visible": true,
+    "content": {
+      "title": "À propos de SEM",
+      "description": "SEM (Smart Engineering & Management) est une entreprise spécialisée dans les solutions d'ingénierie IT et télécoms. Nous offrons des services innovants pour transformer votre infrastructure numérique.",
+      "stats": [
+        { "number": "15+", "label": "Années d'expérience" },
+        { "number": "200+", "label": "Clients satisfaits" },
+        { "number": "50+", "label": "Experts techniques" },
+        { "number": "100%", "label": "Engagement qualité" }
+      ]
+    }
+  }
+]
+EOF
+
+cat > data/navigation.json << 'EOF'
+[
+  {
+    "id": "nav-home",
+    "text": "Accueil",
+    "href": "#home",
+    "icon": "fas fa-home",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "id": "nav-about",
+    "text": "À propos",
+    "href": "#about",
+    "icon": "fas fa-info-circle",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "id": "nav-services",
+    "text": "Services",
+    "href": "#services",
+    "icon": "fas fa-cogs",
+    "order": 3,
+    "enabled": true
+  },
+  {
+    "id": "nav-contact",
+    "text": "Contact",
+    "href": "#contact",
+    "icon": "fas fa-envelope",
+    "order": 4,
+    "enabled": true
+  }
+]
+EOF
+
+cat > data/content.json << 'EOF'
+[
+  {
+    "id": "home-page",
+    "title": "Accueil",
+    "type": "page",
+    "status": "published",
+    "content": "<h1>Bienvenue chez SEM</h1><p>Votre partenaire en solutions IT innovantes.</p>",
+    "createdAt": "2024-01-15T10:00:00.000Z",
+    "updatedAt": "2024-01-15T10:00:00.000Z"
+  },
+  {
+    "id": "about-page",
+    "title": "À propos",
+    "type": "page",
+    "status": "published",
+    "content": "<h2>Notre mission</h2><p>Fournir des solutions IT de qualité supérieure.</p>",
+    "createdAt": "2024-01-15T10:00:00.000Z",
+    "updatedAt": "2024-01-15T10:00:00.000Z"
+  }
+]
+EOF
+
+cat > data/media.json << 'EOF'
+[
+  {
+    "id": "media-1",
+    "originalname": "logo.png",
+    "filename": "logo.png",
+    "url": "/assets/images/logo.png",
+    "mimetype": "image/png",
+    "size": 10240,
+    "uploadedAt": "2024-01-15T10:00:00.000Z"
+  },
+  {
+    "id": "media-2",
+    "originalname": "hero-background.jpg",
+    "filename": "hero-background.jpg",
+    "url": "/assets/images/hero-background.jpg",
+    "mimetype": "image/jpeg",
+    "size": 204800,
+    "uploadedAt": "2024-01-15T10:00:00.000Z"
+  }
+]
+EOF
+
+cat > data/seo.json << 'EOF'
+{
+  "global": {
+    "title": "SEM - Smart Engineering & Management",
+    "description": "Solutions innovantes en ingénierie IT et télécoms. Expert en cybersécurité, cloud et transformation digitale.",
+    "keywords": "IT, télécoms, ingénierie, réseaux, cybersécurité, cloud, solutions digitales",
+    "author": "SEM",
+    "updatedAt": "2024-01-15T10:00:00.000Z"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "Accueil",
+      "path": "/",
+      "title": "SEM - Smart Engineering & Management",
+      "description": "Solutions innovantes en ingénierie IT et télécoms",
+      "keywords": "IT, télécoms, ingénierie"
+    }
+  ]
+}
+EOF
+
+cat > data/users.json << 'EOF'
+[
+  {
+    "id": 1,
+    "name": "Administrateur",
+    "email": "admin@sem.com",
+    "role": "admin",
+    "createdAt": "2024-01-15T10:00:00.000Z"
+  }
+]
+EOF
+
+cat > data/settings.json << 'EOF'
+{
+  "siteName": "SEM",
+  "siteUrl": "http://localhost:3000",
+  "contactEmail": "contact@sem.com",
+  "contactPhone": "+212 XXX XXX XXX",
+  "social": {
+    "facebook": "https://facebook.com/sem",
+    "twitter": "https://twitter.com/sem",
+    "linkedin": "https://linkedin.com/company/sem"
+  }
+}
+EOF
